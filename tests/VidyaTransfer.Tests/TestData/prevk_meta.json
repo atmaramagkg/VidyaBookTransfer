@@ -1,0 +1,14 @@
+{
+  "removed_entries": 518,
+  "counts": {
+    "books": 34,
+    "chapters": 207,
+    "verses": 6350,
+    "sections": 0,
+    "records": 36899,
+    "content_tree": 43490,
+    "url_paths": 6591,
+    "search_index": 43481
+  },
+  "content_tree_sha256": "fda6975d196f106f23a198da0fe8c243fc6006c11d5164f943be6e7f5c1fbd74"
+}
