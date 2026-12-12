@@ -1,0 +1,144 @@
+{
+  "export": {
+    "schema_sha256": "04ab7794527c933619a8949e1e0a4d73240ad8b7b08fd9049d3d7a2df0f12b5e",
+    "tables": {
+      "author_links": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "authors": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "books": {
+        "count": 1,
+        "sha256": "0cb8b841f3b2dae139fb62e25a0e808d04749560425c0de4e85e5b1ee25aa285"
+      },
+      "chapters": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "content_tree": {
+        "count": 519,
+        "sha256": "1c24377443778bbd14d06aa6ff0fdfac2ff595d854c4e202cdf68ba8efb6ce03"
+      },
+      "db_meta": {
+        "count": 7,
+        "sha256": "42f0558a08848f25ddc75c4c2b0c427a2e9972668666dc721de220bfd6e1074c"
+      },
+      "footnote_containers": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "image_assets": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "images": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "letters": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "records": {
+        "count": 415,
+        "sha256": "5fefa43f01a40834104f1f67493ac93c274f50b0d9133c217722fd837aa0e210"
+      },
+      "search_index": {
+        "count": 519,
+        "sha256": "7a6cfaf29dae6dc1cd98516da7b1acbeb1677a970b8543d50cb15b28c62ca1d3"
+      },
+      "sections": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "transcripts": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "url_paths": {
+        "count": 104,
+        "sha256": "04ca1ba535b93174491052fd55ae7e90364c1d80cfb8620631cc6b8de7d54f35"
+      },
+      "verses": {
+        "count": 103,
+        "sha256": "e91a98901a6feb209fc8589b7804b8773e5b7726dc144beed4fe9170eca97624"
+      }
+    }
+  },
+  "merge": {
+    "schema_sha256": "89f1b4f015fef264d98c769a7daa934538dca61dede6ebfff588acaf6e1b2860",
+    "tables": {
+      "author_links": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "authors": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "books": {
+        "count": 34,
+        "sha256": "fef6d9f2eee9434af177040e9a630c36afc6435bfc2a0c14eef2e71c6c9e99c3"
+      },
+      "chapters": {
+        "count": 207,
+        "sha256": "81bc0e80fef4548353aebfc318e793f26e64be6b4bd438b82190342f449ff8ff"
+      },
+      "collections": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "content_tree": {
+        "count": 44008,
+        "sha256": "06c55e71d058f7811482eca3d488b73bcfa62ca4f2e48c8b4619a5dacbb06cb0"
+      },
+      "db_meta": {
+        "count": 8,
+        "sha256": "df4aa5a1d60aba19a40ca634fdf051554e5e1ff12298b233ebe8204399ab1361"
+      },
+      "footnote_containers": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "image_assets": {
+        "count": 5,
+        "sha256": "94b111a7ed1ecd4c78a0446e65334c7e54960aaae3a679294328ce94f01a9b95"
+      },
+      "images": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "letters": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "records": {
+        "count": 37314,
+        "sha256": "84d3f7ea0fbfaf8ac5ee01bff7d0f0fff4cb4a0450f2b8b239394a5045b88a89"
+      },
+      "search_index": {
+        "count": 44000,
+        "sha256": "89c2ef49d065d7cb4226d3e8c295e2b1186607f16c32bd06134b21be39f20890"
+      },
+      "sections": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "transcripts": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "url_paths": {
+        "count": 6694,
+        "sha256": "d07055c96a03102a4a63f556b0e2fea806f0c99ab15b4983645bc1acd080f6c7"
+      },
+      "verses": {
+        "count": 6453,
+        "sha256": "b2822f4e22f81ec783e7fd47ac1969a4373603a19545e2f4df548d8083e7b122"
+      }
+    }
+  }
+}

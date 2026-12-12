@@ -1,0 +1,17 @@
+* text=auto
+
+*.cs text
+*.xaml text
+*.csproj text
+*.sln text
+*.md text
+*.py text
+*.ps1 text
+*.iss text
+*.pubxml text
+*.manifest text
+*.json text
+*.config text
+
+*.vidya binary
+*.gz binary

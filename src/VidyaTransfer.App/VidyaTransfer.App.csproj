@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>VidyaTransfer.App</RootNamespace>
+    <AssemblyName>VidyaTransfer</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AllowedReferenceRelatedFileExtensions></AllowedReferenceRelatedFileExtensions>
+    <CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>
+    <Version>1.0.0</Version>
+    <Product>Vidya Book Transfer</Product>
+    <AssemblyTitle>Vidya Book Transfer</AssemblyTitle>
+    <Description>Move one book between .vidya libraries.</Description>
+    <Company>Vidya Book Transfer</Company>
+    <Copyright>No telemetry. Your files stay on this PC.</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\VidyaTransfer.Core\VidyaTransfer.Core.csproj" />
+  </ItemGroup>
+
+  <!-- Ship only the single file; project-reference .pdb files are not useful to users. -->
+  <Target Name="RemovePublishSymbols" AfterTargets="Publish">
+    <ItemGroup>
+      <_PublishSymbols Include="$(PublishDir)**\*.pdb" />
+    </ItemGroup>
+    <Delete Files="@(_PublishSymbols)" />
+  </Target>
+
+</Project>
