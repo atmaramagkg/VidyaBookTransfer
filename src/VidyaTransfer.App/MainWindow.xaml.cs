@@ -457,6 +457,10 @@ public partial class MainWindow : Window
                 return;
         }
 
+        // Read UI state here: the work below runs on a background thread, which must not touch controls.
+        var replaceStub = fill && StubCheck.IsChecked == true;
+        var selectionId = selection.Id.ToString(CultureInfo.InvariantCulture);
+
         AppendLog($"importing '{selection.Title}'…");
         var result = await RunAsync("Importing", (progress, token) =>
             _service.Import(
@@ -464,9 +468,9 @@ public partial class MainWindow : Window
                 target,
                 output,
                 sourceBook: null,
-                into: fill ? selection.Id.ToString(CultureInfo.InvariantCulture) : null,
-                parent: fill ? null : selection.Id.ToString(CultureInfo.InvariantCulture),
-                replaceStub: fill && StubCheck.IsChecked == true,
+                into: fill ? selectionId : null,
+                parent: fill ? null : selectionId,
+                replaceStub: replaceStub,
                 inPlace: overwrite,
                 progress: progress,
                 cancellationToken: token));
