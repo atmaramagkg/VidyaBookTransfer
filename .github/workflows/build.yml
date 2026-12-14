@@ -1,0 +1,61 @@
+name: Build, test, package
+
+on:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore
+        run: dotnet restore VidyaBookTransfer.sln
+
+      - name: Build
+        run: dotnet build VidyaBookTransfer.sln -c Release --no-restore
+
+      - name: Test
+        run: dotnet test VidyaBookTransfer.sln -c Release --no-build
+
+      - name: Publish single-file exe
+        run: dotnet publish src/VidyaTransfer.App/VidyaTransfer.App.csproj -p:PublishProfile=win-x64
+
+      - name: Smoke-test the published exe (CLI help)
+        shell: pwsh
+        run: |
+          $out = & .\publish\win-x64\VidyaTransfer.exe help | Out-String
+          Write-Host $out
+          if ($LASTEXITCODE -ne 0 -or $out -notmatch 'Vidya book transfer') { throw 'CLI smoke test failed' }
+
+      - name: Install Inno Setup
+        run: choco install innosetup --no-progress -y
+
+      - name: Build installer
+        run: '& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" installer\VidyaBookTransfer.iss'
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VidyaBookTransfer-windows
+          path: |
+            publish/win-x64/VidyaTransfer.exe
+            publish/installer/VidyaBookTransfer-*-Setup.exe
+
+      - name: Attach to GitHub release (tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            publish/win-x64/VidyaTransfer.exe
+            publish/installer/VidyaBookTransfer-*-Setup.exe
