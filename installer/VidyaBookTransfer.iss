@@ -5,7 +5,7 @@
 
 #define AppName "Vidya Book Transfer"
 #define AppExe "VidyaTransfer.exe"
-#define AppVersion "1.0.0"
+#define AppVersion "1.2.0"
 #define AppPublisher "Vidya Book Transfer"
 #define SourceExe "..\publish\win-x64\VidyaTransfer.exe"
 
