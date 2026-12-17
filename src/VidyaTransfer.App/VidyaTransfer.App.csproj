@@ -12,7 +12,7 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AllowedReferenceRelatedFileExtensions></AllowedReferenceRelatedFileExtensions>
     <CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>
-    <Version>1.0.0</Version>
+    <Version>1.2.0</Version>
     <Product>Vidya Book Transfer</Product>
     <AssemblyTitle>Vidya Book Transfer</AssemblyTitle>
     <Description>Move one book between .vidya libraries.</Description>
