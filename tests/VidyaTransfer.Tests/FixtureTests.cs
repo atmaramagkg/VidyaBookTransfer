@@ -130,6 +130,38 @@ public sealed class FixtureTests
     }
 
     [Fact]
+    public void ImportAfterBook_PlacesNewBookBesideSelectedBook_NotInsideIt()
+    {
+        using var temp = new TempDir();
+        var first = temp.File("first.vidya");
+        File.Copy(TestEnvironment.VkOnly, first);
+
+        var out1 = temp.File("out1.vidya");
+        var result1 = _service.Import(TestEnvironment.VkOnly, first, out1, after: "vk");
+        Assert.Empty(result1.Problems);
+        AssertUrlExists(out1, "vk_1");              // sibling of "vk", not "vk/vk"
+
+        // A second import after the original goes directly below it, ahead of the first copy.
+        var out2 = temp.File("out2.vidya");
+        var result2 = _service.Import(TestEnvironment.VkOnly, out1, out2, after: "vk");
+        Assert.Empty(result2.Problems);
+
+        using var db = VidyaTestDb.Open(out2, readOnly: true);
+        Assert.Equal(0, VidyaTestDb.Long(db,
+            "select count(*) from content_tree where type='book' and parent_id is not null"));
+        var order = new List<long>();
+        using (var cmd = db.CreateCommand())
+        {
+            cmd.CommandText = "select item_id from content_tree where type='book' and parent_id is null order by sort_order";
+            using var reader = cmd.ExecuteReader();
+            while (reader.Read())
+                order.Add(reader.GetInt64(0));
+        }
+        Assert.Equal(3, order.Count);
+        Assert.True(order[2] < order[1], "the newest copy must sit directly below the selected book");
+    }
+
+    [Fact]
     public void Import_RefusesNonEmptyPlaceholderAndTooLargeStub()
     {
         using var temp = new TempDir();

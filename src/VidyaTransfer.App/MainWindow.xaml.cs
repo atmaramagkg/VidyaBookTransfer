@@ -313,7 +313,9 @@ public partial class MainWindow : Window
         var fill = FillPlaceholderRadio.IsChecked == true;
         ModeHint.Text = fill
             ? "Keeps the placeholder's title, slug and cover. Its stub entries (if any) are removed first."
-            : "Adds a new book under the selected book; the title and slug come from the source book.";
+            : InsideBookRadio?.IsChecked == true
+                ? "Adds the new book as a child inside the selected book; the title and slug come from the source book."
+                : "Adds the new book next to the selected book, in the same place of the tree and directly below it; the title and slug come from the source book.";
         if (StubCheck != null)
             StubCheck.IsEnabled = fill && !_busy;
     }
@@ -457,6 +459,11 @@ public partial class MainWindow : Window
                 return;
         }
 
+        // Read UI state here: the work below runs on a background thread, which must not touch controls.
+        var replaceStub = fill && StubCheck.IsChecked == true;
+        var inside = !fill && InsideBookRadio.IsChecked == true;
+        var selectionId = selection.Id.ToString(CultureInfo.InvariantCulture);
+
         AppendLog($"importing '{selection.Title}'…");
         var result = await RunAsync("Importing", (progress, token) =>
             _service.Import(
@@ -464,9 +471,10 @@ public partial class MainWindow : Window
                 target,
                 output,
                 sourceBook: null,
-                into: fill ? selection.Id.ToString(CultureInfo.InvariantCulture) : null,
-                parent: fill ? null : selection.Id.ToString(CultureInfo.InvariantCulture),
-                replaceStub: fill && StubCheck.IsChecked == true,
+                into: fill ? selectionId : null,
+                parent: inside ? selectionId : null,
+                after: (!fill && !inside) ? selectionId : null,
+                replaceStub: replaceStub,
                 inPlace: overwrite,
                 progress: progress,
                 cancellationToken: token));

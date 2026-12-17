@@ -73,7 +73,7 @@ The same executable is also a CLI:
 ```text
 VidyaTransfer list   LIB.vidya
 VidyaTransfer export LIB.vidya BOOK OUT.vidya
-VidyaTransfer import SRC.vidya TARGET.vidya (--into BOOK | --parent ITEM)
+VidyaTransfer import SRC.vidya TARGET.vidya (--into BOOK | --parent ITEM | --after BOOK)
                      [--book BOOK] [-o OUT.vidya] [--replace-stub] [--inplace]
 VidyaTransfer gui
 ```

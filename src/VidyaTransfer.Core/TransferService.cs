@@ -104,11 +104,12 @@ public sealed class TransferService
     public TransferResult Import(string sourceFile, string targetFile, string output,
         string? sourceBook = null, string? into = null, string? parent = null,
         bool replaceStub = false, bool inPlace = false,
-        IProgress<TransferProgress>? progress = null, CancellationToken cancellationToken = default)
+        IProgress<TransferProgress>? progress = null, CancellationToken cancellationToken = default,
+        string? after = null)
     {
         progress?.Report(new TransferProgress(0, "Opening files"));
-        if ((into is null) == (parent is null))
-            throw new VidyaTransferException("give exactly one of into / parent");
+        if ((into is null ? 0 : 1) + (parent is null ? 0 : 1) + (after is null ? 0 : 1) != 1)
+            throw new VidyaTransferException("give exactly one of into / parent / after");
 
         var log = new List<string>();
         var counter = new Counter();
@@ -252,10 +253,40 @@ public sealed class TransferService
                 }
                 else
                 {
-                    var parentId = VidyaLibrary.Find(destination, tx, parent!, null);
+                    long? parentId;
+                    long? placeAfter = null;     // sort_order the new book must follow, when placed beside a book
+                    if (after is not null)
+                    {
+                        // Sibling placement: same parent as the selected book, directly after it.
+                        var anchorId = VidyaLibrary.Find(destination, tx, after, null);
+                        using (var anchor = SqliteUtil.Command(destination, tx,
+                                   "select parent_id, sort_order from content_tree where item_id=?", anchorId))
+                        using (var reader = anchor.ExecuteReader())
+                        {
+                            if (!reader.Read())
+                                throw new VidyaTransferException($"selected book {anchorId} is not in the content tree");
+                            parentId = reader.IsDBNull(0) ? null : reader.GetInt64(0);
+                            placeAfter = reader.IsDBNull(1) ? 0 : reader.GetInt64(1);
+                        }
+                    }
+                    else
+                    {
+                        parentId = VidyaLibrary.Find(destination, tx, parent!, null);
+                    }
                     var slug = VidyaLibrary.GetSlug(source, null, sourceId);
                     var extra = WithoutSkippedColumns(sourceRow);
                     var newId = builder.AddContainer(parentId, "book", sourceTitle, slug, extra);
+                    if (placeAfter is long anchorSort)
+                    {
+                        // Make room right after the selected book, then put the new book there.
+                        using (var shift = SqliteUtil.Command(destination, tx,
+                                   "update content_tree set sort_order = sort_order + 1 where parent_id is ? and sort_order > ? and item_id <> ?",
+                                   parentId, anchorSort, newId))
+                            shift.ExecuteNonQuery();
+                        using (var place = SqliteUtil.Command(destination, tx,
+                                   "update content_tree set sort_order = ? where item_id = ?", anchorSort + 1, newId))
+                            place.ExecuteNonQuery();
+                    }
                     counter.Containers = 1;
                     CopyChildren(source, builder, sourceId, newId, counter, () => ReportProgress(), cancellationToken);
                     title = sourceTitle;

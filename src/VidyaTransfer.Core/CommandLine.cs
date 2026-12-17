@@ -57,7 +57,7 @@ public static class CommandLine
 
     private static int Import(string[] args, TextWriter stdout, TextWriter stderr)
     {
-        string? sourceBook = null, into = null, parent = null, output = null;
+        string? sourceBook = null, into = null, parent = null, after = null, output = null;
         var replaceStub = false;
         var inPlace = false;
         var positional = new List<string>();
@@ -74,6 +74,9 @@ public static class CommandLine
                     break;
                 case "--parent" when i + 1 < args.Length:
                     parent = args[++i];
+                    break;
+                case "--after" when i + 1 < args.Length:
+                    after = args[++i];
                     break;
                 case "-o" or "--out" when i + 1 < args.Length:
                     output = args[++i];
@@ -102,7 +105,7 @@ public static class CommandLine
             Path.GetFileNameWithoutExtension(target) + "_merged.vidya");
 
         var service = new TransferService();
-        var result = service.Import(source, target, output, sourceBook, into, parent, replaceStub, inPlace);
+        var result = service.Import(source, target, output, sourceBook, into, parent, replaceStub, inPlace, after: after);
         foreach (var line in result.Log)
             stdout.WriteLine(line);
         stdout.WriteLine(result.Message);
@@ -130,7 +133,7 @@ public static class CommandLine
             usage:
               VidyaTransfer list   LIB.vidya
               VidyaTransfer export LIB.vidya BOOK OUT.vidya
-              VidyaTransfer import SRC.vidya TARGET.vidya (--into BOOK | --parent ITEM)
+              VidyaTransfer import SRC.vidya TARGET.vidya (--into BOOK | --parent ITEM | --after BOOK)
                                    [--book BOOK] [-o OUT.vidya] [--replace-stub] [--inplace]
               VidyaTransfer gui
 
@@ -146,7 +149,7 @@ public static class CommandLine
 
               list     LIB.vidya
               export   LIB.vidya BOOK OUT.vidya
-              import   SRC.vidya TARGET.vidya --into BOOK | --parent ITEM
+              import   SRC.vidya TARGET.vidya --into BOOK | --parent ITEM | --after BOOK
                        [--book BOOK] [-o OUT.vidya] [--replace-stub] [--inplace]
               gui      open the desktop window (same as no arguments)
 

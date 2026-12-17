@@ -173,7 +173,9 @@
                         <StackPanel Orientation="Horizontal">
                             <RadioButton x:Name="FillPlaceholderRadio" Content="Fill the selected empty placeholder book"
                                          IsChecked="True" Checked="ImportMode_Changed" />
-                            <RadioButton x:Name="NewBookRadio" Content="Add as a new book under the selected book"
+                            <RadioButton x:Name="NewBookRadio" Content="Add as a new book after (below) the selected book"
+                                         Margin="24,0,0,0" Checked="ImportMode_Changed" />
+                            <RadioButton x:Name="InsideBookRadio" Content="Add inside the selected book"
                                          Margin="24,0,0,0" Checked="ImportMode_Changed" />
                         </StackPanel>
                         <CheckBox x:Name="StubCheck"
